@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Skills | Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:{400:'#818cf8',500:'#6366f1'},accent:{500:'#8b5cf6'},dark:{950:'#020617',900:'#0f172a',800:'#1e293b'}},fontFamily:{sans:['Inter','system-ui'],display:['Outfit','system-ui']}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark-950 text-gray-100 font-sans">
+  <%- include('_sidebar', { section: 'skills' }) %>
+  <div class="admin-main">
+    <div class="flex items-center justify-between mb-8">
+      <h1 class="text-2xl font-display font-bold text-white">Manage Skills</h1>
+      <button onclick="openModal()" class="admin-btn admin-btn-primary"><i class="fas fa-plus mr-2"></i>Add Skill</button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="admin-table">
+        <thead><tr><th>Name</th><th>Category</th><th>Proficiency</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% items.forEach(function(item) { %>
+          <tr>
+            <td class="font-medium text-white"><%= item.name %></td>
+            <td><span class="project-category"><%= item.category %></span></td>
+            <td><div class="flex items-center gap-2"><div class="w-24 h-2 rounded bg-dark-800 overflow-hidden"><div class="h-full rounded bg-gradient-to-r from-primary-500 to-accent-500" style="width:<%= item.proficiency %>%"></div></div><span class="text-xs text-gray-400"><%= item.proficiency %>%</span></div></td>
+            <td class="space-x-2">
+              <button onclick='editItem(<%= JSON.stringify(item) %>)' class="admin-btn admin-btn-edit text-xs"><i class="fas fa-edit"></i></button>
+              <button onclick="deleteItem(<%= item.id %>)" class="admin-btn admin-btn-danger text-xs"><i class="fas fa-trash"></i></button>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div id="modal" class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal-content">
+      <h2 id="modal-title" class="text-xl font-display font-bold text-white mb-6">Add Skill</h2>
+      <form id="item-form" onsubmit="saveItem(event)">
+        <input type="hidden" id="item-id">
+        <div class="form-group"><label class="form-label">Skill Name</label><input type="text" id="f-name" required class="form-input"></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="form-group"><label class="form-label">Category</label><input type="text" id="f-category" class="form-input" value="General"></div>
+          <div class="form-group"><label class="form-label">Proficiency (%)</label><input type="number" id="f-proficiency" class="form-input" value="80" min="0" max="100"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="form-group"><label class="form-label">Icon</label><input type="text" id="f-icon" class="form-input" value="code"></div>
+          <div class="form-group"><label class="form-label">Sort Order</label><input type="number" id="f-sort_order" class="form-input" value="0"></div>
+        </div>
+        <div class="flex gap-3 mt-6"><button type="submit" class="btn-primary flex-1 justify-center">Save</button><button type="button" onclick="closeModal()" class="btn-secondary flex-1 justify-center">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script>
+    const API='/api/skills';
+    function openModal(){document.getElementById('item-form').reset();document.getElementById('item-id').value='';document.getElementById('modal-title').textContent='Add Skill';document.getElementById('modal').classList.add('active');}
+    function closeModal(){document.getElementById('modal').classList.remove('active');}
+    function editItem(item){document.getElementById('item-id').value=item.id;document.getElementById('modal-title').textContent='Edit Skill';['name','category','proficiency','icon','sort_order'].forEach(f=>{const el=document.getElementById('f-'+f);if(el)el.value=item[f]||'';});document.getElementById('modal').classList.add('active');}
+    async function saveItem(e){e.preventDefault();const id=document.getElementById('item-id').value;const data={name:document.getElementById('f-name').value,category:document.getElementById('f-category').value,proficiency:parseInt(document.getElementById('f-proficiency').value),icon:document.getElementById('f-icon').value,sort_order:parseInt(document.getElementById('f-sort_order').value)||0};try{const res=await fetch(id?`${API}/${id}`:API,{method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const result=await res.json();if(result.success){showToast('Skill saved!','success');setTimeout(()=>location.reload(),800);}else{showToast(result.error,'error');}}catch(err){showToast(err.message,'error');}}
+    async function deleteItem(id){if(!confirm('Delete this skill?'))return;try{const res=await fetch(`${API}/${id}`,{method:'DELETE'});const result=await res.json();if(result.success){showToast('Deleted!','success');setTimeout(()=>location.reload(),800);}}catch(err){showToast(err.message,'error');}}
+    function showToast(msg,type){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+type;setTimeout(()=>t.className='toast',3000);}
+  </script>
+</body>
+</html>

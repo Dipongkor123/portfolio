@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= settings.site_title || 'Portfolio' %></title>
+  <meta name="description" content="<%= settings.site_description || profile.tagline || '' %>">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.4.1/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50:'#eef2ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',400:'#818cf8',500:'#6366f1',600:'#4f46e5',700:'#4338ca',800:'#3730a3',900:'#312e81' },
+            accent: { 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95' },
+            dark: { 50:'#f8fafc',100:'#f1f5f9',200:'#e2e8f0',300:'#cbd5e1',400:'#94a3b8',500:'#64748b',600:'#475569',700:'#334155',800:'#1e293b',900:'#0f172a',950:'#020617' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Outfit', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark-950 text-gray-100 font-sans antialiased">
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="/" class="flex items-center gap-2 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center font-display font-bold text-white text-lg group-hover:scale-110 transition-transform">
+            <%= profile.name ? profile.name.charAt(0) : 'P' %>
+          </div>
+          <span class="font-display font-bold text-xl text-white hidden sm:block"><%= profile.name || 'Portfolio' %></span>
+        </a>
+        <div class="hidden lg:flex items-center gap-1">
+          <a href="#hero" class="nav-link">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#projects" class="nav-link">Projects</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#testimonials" class="nav-link">Testimonials</a>
+          <a href="#blog" class="nav-link">Blog</a>
+          <a href="#contact" class="nav-link-cta">
+            <i class="fas fa-paper-plane mr-2 text-xs"></i>Contact
+          </a>
+        </div>
+        <button id="mobile-toggle" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-colors">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-dark-900/95 backdrop-blur-xl border-t border-white/5">
+      <div class="px-4 py-4 space-y-1">
+        <a href="#hero" class="mobile-nav-link">Home</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#services" class="mobile-nav-link">Services</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#testimonials" class="mobile-nav-link">Testimonials</a>
+        <a href="#blog" class="mobile-nav-link">Blog</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-grid-pattern"></div>
+    <div class="hero-floating-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-8 animate-fade-in-up">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-300 text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+            Available for new projects
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-7xl font-display font-bold leading-tight">
+            Hi, I'm <span class="text-gradient"><%= profile.name || 'Developer' %></span>
+          </h1>
+          <p class="text-xl sm:text-2xl text-gray-300 font-light leading-relaxed">
+            <%= profile.tagline || 'Building amazing digital experiences' %>
+          </p>
+          <p class="text-gray-400 text-lg max-w-xl leading-relaxed">
+            <%= profile.title || '' %>
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#projects" class="btn-primary">
+              <i class="fas fa-rocket mr-2"></i>View My Work
+            </a>
+            <a href="#contact" class="btn-secondary">
+              <i class="fas fa-envelope mr-2"></i>Get in Touch
+            </a>
+          </div>
+          <div class="flex items-center gap-4 pt-4">
+            <% if (profile.github) { %>
+              <a href="<%= profile.github %>" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+            <% } %>
+            <% if (profile.linkedin) { %>
+              <a href="<%= profile.linkedin %>" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <% } %>
+            <% if (profile.twitter) { %>
+              <a href="<%= profile.twitter %>" target="_blank" class="social-icon"><i class="fab fa-x-twitter"></i></a>
+            <% } %>
+          </div>
+        </div>
+        <div class="hidden lg:flex justify-center animate-fade-in-up" style="animation-delay:0.3s">
+          <div class="hero-avatar-container">
+            <div class="hero-avatar-ring"></div>
+            <div class="hero-avatar-glow"></div>
+            <% if (profile.avatar && profile.avatar !== '/images/avatar.png') { %>
+              <div class="w-72 h-72 rounded-full shadow-2xl overflow-hidden border-4 border-white/10 ring-4 ring-primary-500/30">
+                <img src="<%= profile.avatar %>" alt="<%= profile.name || 'Profile' %>" class="w-full h-full object-cover object-top">
+              </div>
+            <% } else { %>
+              <div class="w-72 h-72 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-8xl font-display font-bold text-white shadow-2xl">
+                <%= profile.name ? profile.name.charAt(0) : '👨‍💻' %>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <a href="#about" class="text-gray-400 hover:text-white transition-colors">
+          <i class="fas fa-chevron-down text-2xl"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT SECTION ==================== -->
+  <section id="about" class="py-24 relative">
+    <div class="section-divider-top"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="section-tag">About Me</span>
+        <h2 class="section-title">Get to Know Me</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="animate-on-scroll">
+          <div class="about-image-container">
+            <div class="about-image-bg"></div>
+            <div class="w-full aspect-square rounded-2xl bg-gradient-to-br from-primary-500/20 to-accent-500/20 border border-white/10 overflow-hidden flex items-center justify-center">
+              <% if (profile.avatar && profile.avatar !== '/images/avatar.png') { %>
+                <img src="<%= profile.avatar %>" alt="<%= profile.name || 'Profile' %>" class="w-full h-full object-cover object-top">
+              <% } else { %>
+                <div class="text-center p-8">
+                  <div class="w-32 h-32 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-5xl font-display font-bold text-white mx-auto mb-6">
+                    <%= profile.name ? profile.name.charAt(0) : 'A' %>
+                  </div>
+                  <p class="text-xl font-display font-semibold text-white"><%= profile.name || 'Developer' %></p>
+                  <p class="text-gray-400 mt-1"><%= profile.title || '' %></p>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-6 animate-on-scroll">
+          <% if (profile.bio) { %>
+            <% profile.bio.split('\n').forEach(function(paragraph) { %>
+              <% if (paragraph.trim()) { %>
+                <p class="text-gray-300 text-lg leading-relaxed"><%= paragraph %></p>
+              <% } %>
+            <% }); %>
+          <% } %>
+          <div class="grid grid-cols-2 gap-4 pt-4">
+            <div class="info-card">
+              <i class="fas fa-map-marker-alt text-primary-400 text-lg"></i>
+              <div>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">Location</p>
+                <p class="text-white font-medium"><%= profile.location || 'N/A' %></p>
+              </div>
+            </div>
+            <div class="info-card">
+              <i class="fas fa-envelope text-primary-400 text-lg"></i>
+              <div>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">Email</p>
+                <p class="text-white font-medium text-sm"><%= profile.email || 'N/A' %></p>
+              </div>
+            </div>
+            <div class="info-card">
+              <i class="fas fa-briefcase text-primary-400 text-lg"></i>
+              <div>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">Experience</p>
+                <p class="text-white font-medium">5+ Years</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <i class="fas fa-project-diagram text-primary-400 text-lg"></i>
+              <div>
+                <p class="text-xs text-gray-500 uppercase tracking-wider">Projects</p>
+                <p class="text-white font-medium"><%= projects.length %>+ Completed</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4 pt-4">
+            <a href="<%= profile.resume_url || '#' %>" class="btn-primary">
+              <i class="fas fa-download mr-2"></i>Download CV
+            </a>
+            <a href="#contact" class="btn-secondary">
+              <i class="fas fa-comments mr-2"></i>Let's Talk
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES SECTION ==================== -->
+  <section id="services" class="py-24 bg-dark-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="section-tag">What I Do</span>
+        <h2 class="section-title">My Services</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <% services.forEach(function(service, index) { %>
+          <div class="service-card animate-on-scroll" style="animation-delay: <%= index * 0.1 %>s">
+            <div class="service-icon">
+              <% if (service.icon === 'globe') { %><i class="fas fa-globe"></i>
+              <% } else if (service.icon === 'palette') { %><i class="fas fa-palette"></i>
+              <% } else if (service.icon === 'server') { %><i class="fas fa-server"></i>
+              <% } else if (service.icon === 'smartphone') { %><i class="fas fa-mobile-alt"></i>
+              <% } else if (service.icon === 'cloud') { %><i class="fas fa-cloud"></i>
+              <% } else if (service.icon === 'lightbulb') { %><i class="fas fa-lightbulb"></i>
+              <% } else { %><i class="fas fa-code"></i><% } %>
+            </div>
+            <h3 class="text-xl font-display font-semibold text-white mt-6 mb-3"><%= service.title %></h3>
+            <p class="text-gray-400 leading-relaxed"><%= service.description %></p>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS SECTION ==================== -->
+  <section id="skills" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="section-tag">My Expertise</span>
+        <h2 class="section-title">Skills & Technologies</h2>
+        <div class="section-line"></div>
+      </div>
+      <!-- Skill categories filter -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12 animate-on-scroll">
+        <button class="skill-filter active" data-category="all">All</button>
+        <% const categories = [...new Set(skills.map(s => s.category))]; %>
+        <% categories.forEach(function(cat) { %>
+          <button class="skill-filter" data-category="<%= cat %>"><%= cat %></button>
+        <% }); %>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="skills-grid">
+        <% skills.forEach(function(skill, index) { %>
+          <div class="skill-card animate-on-scroll" data-category="<%= skill.category %>" style="animation-delay: <%= index * 0.05 %>s">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-3">
+                <div class="skill-icon-badge">
+                  <i class="fas fa-code text-xs"></i>
+                </div>
+                <span class="font-medium text-white"><%= skill.name %></span>
+              </div>
+              <span class="text-sm font-mono text-primary-400"><%= skill.proficiency %>%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill" style="width: 0%" data-width="<%= skill.proficiency %>%"></div>
+            </div>
+            <span class="text-xs text-gray-500 mt-2 block"><%= skill.category %></span>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS SECTION ==================== -->
+  <section id="projects" class="py-24 bg-dark-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="section-tag">My Portfolio</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <% projects.forEach(function(project, index) { %>
+          <div class="project-card animate-on-scroll" style="animation-delay: <%= index * 0.1 %>s">
+            <div class="project-image">
+              <div class="w-full h-48 bg-gradient-to-br from-primary-500/20 to-accent-500/20 flex items-center justify-center">
+                <i class="fas fa-folder-open text-4xl text-primary-400/50"></i>
+              </div>
+              <div class="project-overlay">
+                <% if (project.live_url) { %>
+                  <a href="<%= project.live_url %>" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                <% } %>
+                <% if (project.github_url) { %>
+                  <a href="<%= project.github_url %>" target="_blank" class="project-link"><i class="fab fa-github"></i></a>
+                <% } %>
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="project-category"><%= project.category %></span>
+                <% if (project.featured) { %>
+                  <span class="text-xs text-yellow-400"><i class="fas fa-star"></i></span>
+                <% } %>
+              </div>
+              <h3 class="text-xl font-display font-semibold text-white mb-2"><%= project.title %></h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4"><%= project.description %></p>
+              <div class="flex flex-wrap gap-2">
+                <% if (project.tech_stack) { %>
+                  <% project.tech_stack.split(',').forEach(function(tech) { %>
+                    <span class="tech-tag"><%= tech.trim() %></span>
+                  <% }); %>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+      <div class="text-center mt-12 animate-on-scroll">
+        <a href="/projects" class="btn-secondary">
+          <i class="fas fa-th-large mr-2"></i>View All Projects
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXPERIENCE SECTION ==================== -->
+  <section id="experience" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="section-tag">My Journey</span>
+        <h2 class="section-title">Work Experience</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="max-w-3xl mx-auto">
+        <% experience.forEach(function(exp, index) { %>
+          <div class="timeline-item animate-on-scroll" style="animation-delay: <%= index * 0.15 %>s">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="flex flex-wrap items-center gap-3 mb-2">
+                <h3 class="text-xl font-display font-semibold text-white"><%= exp.position %></h3>
+                <% if (exp.is_current) { %>
+                  <span class="px-2 py-0.5 bg-green-500/20 text-green-400 text-xs rounded-full font-medium">Current</span>
+                <% } %>
+              </div>
+              <div class="flex flex-wrap items-center gap-4 text-sm text-gray-400 mb-3">
+                <span class="flex items-center gap-1"><i class="fas fa-building text-primary-400"></i> <%= exp.company %></span>
+                <span class="flex items-center gap-1"><i class="fas fa-calendar text-primary-400"></i> <%= exp.start_date %> — <%= exp.is_current ? 'Present' : exp.end_date %></span>
+                <% if (exp.location) { %>
+                  <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-primary-400"></i> <%= exp.location %></span>
+                <% } %>
+              </div>
+              <p class="text-gray-300 leading-relaxed"><%= exp.description %></p>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS SECTION ==================== -->
+  <section id="testimonials" class="py-24 bg-dark-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="section-tag">Testimonials</span>
+        <h2 class="section-title">What Clients Say</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <% testimonials.forEach(function(t, index) { %>
+          <div class="testimonial-card animate-on-scroll" style="animation-delay: <%= index * 0.1 %>s">
+            <div class="flex items-center gap-1 mb-4">
+              <% for(let i = 0; i < t.rating; i++) { %>
+                <i class="fas fa-star text-yellow-400 text-sm"></i>
+              <% } %>
+            </div>
+            <p class="text-gray-300 leading-relaxed mb-6 italic">"<%= t.content %>"</p>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white font-bold">
+                <%= t.name.charAt(0) %>
+              </div>
+              <div>
+                <p class="font-medium text-white"><%= t.name %></p>
+                <p class="text-sm text-gray-400"><%= t.position %>, <%= t.company %></p>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BLOG SECTION ==================== -->
+  <section id="blog" class="py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="section-tag">My Blog</span>
+        <h2 class="section-title">Latest Articles</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <% blogPosts.forEach(function(post, index) { %>
+          <a href="/blog/<%= post.slug %>" class="blog-card animate-on-scroll" style="animation-delay: <%= index * 0.1 %>s">
+            <div class="w-full h-48 bg-gradient-to-br from-primary-500/10 to-accent-500/10 flex items-center justify-center">
+              <i class="fas fa-newspaper text-4xl text-primary-400/40"></i>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                <span><i class="far fa-calendar mr-1"></i> <%= new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></span>
+                <span><i class="far fa-eye mr-1"></i> <%= post.views %> views</span>
+              </div>
+              <h3 class="text-lg font-display font-semibold text-white mb-2 group-hover:text-primary-400 transition-colors"><%= post.title %></h3>
+              <p class="text-gray-400 text-sm leading-relaxed"><%= post.excerpt %></p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <% if (post.tags) { %>
+                  <% post.tags.split(',').slice(0, 3).forEach(function(tag) { %>
+                    <span class="tech-tag"><%= tag.trim() %></span>
+                  <% }); %>
+                <% } %>
+              </div>
+            </div>
+          </a>
+        <% }); %>
+      </div>
+      <div class="text-center mt-12 animate-on-scroll">
+        <a href="/blog" class="btn-secondary">
+          <i class="fas fa-book-open mr-2"></i>Read All Posts
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT SECTION ==================== -->
+  <section id="contact" class="py-24 bg-dark-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="section-tag">Get in Touch</span>
+        <h2 class="section-title">Let's Work Together</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-16">
+        <div class="space-y-8 animate-on-scroll">
+          <p class="text-gray-300 text-lg leading-relaxed">
+            Have a project in mind or want to discuss an idea? Feel free to reach out. I'm always open to new opportunities and exciting collaborations.
+          </p>
+          <div class="space-y-6">
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <p class="text-sm text-gray-500">Email</p>
+                <a href="mailto:<%= profile.email %>" class="text-white hover:text-primary-400 transition-colors"><%= profile.email || 'hello@example.com' %></a>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <p class="text-sm text-gray-500">Phone</p>
+                <a href="tel:<%= profile.phone %>" class="text-white hover:text-primary-400 transition-colors"><%= profile.phone || '+1 234 567 890' %></a>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <p class="text-sm text-gray-500">Location</p>
+                <p class="text-white"><%= profile.location || 'N/A' %></p>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4 pt-4">
+            <% if (profile.github) { %><a href="<%= profile.github %>" target="_blank" class="social-icon-lg"><i class="fab fa-github"></i></a><% } %>
+            <% if (profile.linkedin) { %><a href="<%= profile.linkedin %>" target="_blank" class="social-icon-lg"><i class="fab fa-linkedin-in"></i></a><% } %>
+            <% if (profile.twitter) { %><a href="<%= profile.twitter %>" target="_blank" class="social-icon-lg"><i class="fab fa-x-twitter"></i></a><% } %>
+          </div>
+        </div>
+        <div class="animate-on-scroll">
+          <form id="contact-form" class="contact-form">
+            <div class="grid sm:grid-cols-2 gap-6">
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Your Name</label>
+                <input type="text" id="contact-name" name="name" required class="form-input" placeholder="John Doe">
+              </div>
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Your Email</label>
+                <input type="email" id="contact-email" name="email" required class="form-input" placeholder="john@example.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contact-subject" class="form-label">Subject</label>
+              <input type="text" id="contact-subject" name="subject" class="form-input" placeholder="Project Discussion">
+            </div>
+            <div class="form-group">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea id="contact-message" name="message" required rows="5" class="form-input resize-none" placeholder="Tell me about your project..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full justify-center" id="contact-submit">
+              <i class="fas fa-paper-plane mr-2"></i>Send Message
+            </button>
+            <div id="contact-status" class="hidden mt-4 p-4 rounded-xl text-center"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-12 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center font-display font-bold text-white text-sm">
+            <%= profile.name ? profile.name.charAt(0) : 'P' %>
+          </div>
+          <span class="text-gray-400 text-sm"><%= settings.footer_text || '© 2026 All rights reserved.' %></span>
+        </div>
+        <div class="flex items-center gap-4">
+          <% if (profile.github) { %><a href="<%= profile.github %>" target="_blank" class="text-gray-500 hover:text-white transition-colors"><i class="fab fa-github"></i></a><% } %>
+          <% if (profile.linkedin) { %><a href="<%= profile.linkedin %>" target="_blank" class="text-gray-500 hover:text-white transition-colors"><i class="fab fa-linkedin-in"></i></a><% } %>
+          <% if (profile.twitter) { %><a href="<%= profile.twitter %>" target="_blank" class="text-gray-500 hover:text-white transition-colors"><i class="fab fa-x-twitter"></i></a><% } %>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-primary-500 text-white flex items-center justify-center shadow-lg shadow-primary-500/30 opacity-0 invisible transition-all duration-300 hover:bg-primary-600 hover:scale-110 z-40">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

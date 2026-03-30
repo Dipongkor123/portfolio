@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | <%= settings.site_title || 'Portfolio' %></title>
+  <meta name="description" content="Read the latest articles and insights">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: {
+        primary: { 50:'#eef2ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',400:'#818cf8',500:'#6366f1',600:'#4f46e5',700:'#4338ca',800:'#3730a3',900:'#312e81' },
+        accent: { 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95' },
+        dark: { 950:'#020617',900:'#0f172a',800:'#1e293b' }
+      }, fontFamily: { sans:['Inter','system-ui','sans-serif'], display:['Outfit','system-ui','sans-serif'] } } }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark-950 text-gray-100 font-sans antialiased">
+  <!-- Nav -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-950/90 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-2"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center font-display font-bold text-white"><%= profile.name ? profile.name.charAt(0) : 'P' %></div><span class="font-display font-bold text-xl text-white hidden sm:block"><%= profile.name || 'Portfolio' %></span></a>
+      <div class="flex items-center gap-4"><a href="/" class="nav-link">Home</a><a href="/projects" class="nav-link">Projects</a><a href="/blog" class="nav-link active">Blog</a></div>
+    </div>
+  </nav>
+
+  <main class="pt-24 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="section-tag">Blog</span>
+        <h1 class="section-title">Latest Articles</h1>
+        <div class="section-line"></div>
+        <p class="text-gray-400 mt-6 max-w-2xl mx-auto">Sharing insights, tutorials, and thoughts on web development and technology.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <% posts.forEach(function(post) { %>
+          <a href="/blog/<%= post.slug %>" class="blog-card group">
+            <div class="w-full h-48 bg-gradient-to-br from-primary-500/10 to-accent-500/10 flex items-center justify-center">
+              <i class="fas fa-newspaper text-4xl text-primary-400/40"></i>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-4 text-xs text-gray-500 mb-3">
+                <span><i class="far fa-calendar mr-1"></i> <%= new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></span>
+                <span><i class="far fa-eye mr-1"></i> <%= post.views %> views</span>
+              </div>
+              <h2 class="text-lg font-display font-semibold text-white mb-2 group-hover:text-primary-400 transition-colors"><%= post.title %></h2>
+              <p class="text-gray-400 text-sm leading-relaxed"><%= post.excerpt %></p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <% if (post.tags) { post.tags.split(',').forEach(function(tag) { %>
+                  <span class="tech-tag"><%= tag.trim() %></span>
+                <% }); } %>
+              </div>
+            </div>
+          </a>
+        <% }); %>
+      </div>
+      <% if (posts.length === 0) { %>
+        <div class="text-center py-20"><p class="text-gray-500 text-lg">No blog posts yet. Check back soon!</p></div>
+      <% } %>
+    </div>
+  </main>
+
+  <footer class="py-8 border-t border-white/5 text-center text-gray-500 text-sm">
+    <p><%= settings.footer_text || '© 2026 All rights reserved.' %></p>
+  </footer>
+</body>
+</html>

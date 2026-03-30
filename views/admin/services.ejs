@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Services | Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:{400:'#818cf8',500:'#6366f1'},accent:{500:'#8b5cf6'},dark:{950:'#020617',900:'#0f172a',800:'#1e293b'}},fontFamily:{sans:['Inter','system-ui'],display:['Outfit','system-ui']}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark-950 text-gray-100 font-sans">
+  <%- include('_sidebar', { section: 'services' }) %>
+  <div class="admin-main">
+    <div class="flex items-center justify-between mb-8">
+      <h1 class="text-2xl font-display font-bold text-white">Manage Services</h1>
+      <button onclick="openModal()" class="admin-btn admin-btn-primary"><i class="fas fa-plus mr-2"></i>Add Service</button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="admin-table">
+        <thead><tr><th>Title</th><th>Icon</th><th>Description</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% items.forEach(function(item) { %>
+          <tr>
+            <td class="font-medium text-white"><%= item.title %></td>
+            <td><i class="fas fa-<%= item.icon %> text-primary-400"></i> <%= item.icon %></td>
+            <td class="text-sm max-w-xs truncate"><%= item.description %></td>
+            <td class="space-x-2">
+              <button onclick='editItem(<%= JSON.stringify(item) %>)' class="admin-btn admin-btn-edit text-xs"><i class="fas fa-edit"></i></button>
+              <button onclick="deleteItem(<%= item.id %>)" class="admin-btn admin-btn-danger text-xs"><i class="fas fa-trash"></i></button>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div id="modal" class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal-content">
+      <h2 id="modal-title" class="text-xl font-display font-bold text-white mb-6">Add Service</h2>
+      <form id="item-form" onsubmit="saveItem(event)">
+        <input type="hidden" id="item-id">
+        <div class="form-group"><label class="form-label">Title</label><input type="text" id="f-title" required class="form-input"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea id="f-description" rows="3" class="form-input"></textarea></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="form-group"><label class="form-label">Icon (FontAwesome name)</label><input type="text" id="f-icon" class="form-input" value="globe"></div>
+          <div class="form-group"><label class="form-label">Sort Order</label><input type="number" id="f-sort_order" class="form-input" value="0"></div>
+        </div>
+        <div class="flex gap-3 mt-6"><button type="submit" class="btn-primary flex-1 justify-center">Save</button><button type="button" onclick="closeModal()" class="btn-secondary flex-1 justify-center">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script>
+    const API='/api/services';
+    function openModal(){document.getElementById('item-form').reset();document.getElementById('item-id').value='';document.getElementById('modal-title').textContent='Add Service';document.getElementById('modal').classList.add('active');}
+    function closeModal(){document.getElementById('modal').classList.remove('active');}
+    function editItem(item){document.getElementById('item-id').value=item.id;document.getElementById('modal-title').textContent='Edit Service';['title','description','icon','sort_order'].forEach(f=>{const el=document.getElementById('f-'+f);if(el)el.value=item[f]||'';});document.getElementById('modal').classList.add('active');}
+    async function saveItem(e){e.preventDefault();const id=document.getElementById('item-id').value;const data={title:document.getElementById('f-title').value,description:document.getElementById('f-description').value,icon:document.getElementById('f-icon').value,sort_order:parseInt(document.getElementById('f-sort_order').value)||0};try{const res=await fetch(id?`${API}/${id}`:API,{method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const r=await res.json();if(r.success){showToast('Saved!','success');setTimeout(()=>location.reload(),800);}else showToast(r.error,'error');}catch(err){showToast(err.message,'error');}}
+    async function deleteItem(id){if(!confirm('Delete?'))return;try{const r=await(await fetch(`${API}/${id}`,{method:'DELETE'})).json();if(r.success){showToast('Deleted!','success');setTimeout(()=>location.reload(),800);}}catch(err){showToast(err.message,'error');}}
+    function showToast(msg,type){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+type;setTimeout(()=>t.className='toast',3000);}
+  </script>
+</body>
+</html>

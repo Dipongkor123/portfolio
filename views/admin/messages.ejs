@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages | Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:{400:'#818cf8',500:'#6366f1'},accent:{500:'#8b5cf6'},dark:{950:'#020617',900:'#0f172a',800:'#1e293b'}},fontFamily:{sans:['Inter','system-ui'],display:['Outfit','system-ui']}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark-950 text-gray-100 font-sans">
+  <%- include('_sidebar', { section: 'messages' }) %>
+  <div class="admin-main">
+    <h1 class="text-2xl font-display font-bold text-white mb-8">Messages</h1>
+    <% if (items.length === 0) { %>
+      <div class="text-center py-20 stat-card"><p class="text-gray-500">No messages yet</p></div>
+    <% } else { %>
+      <div class="space-y-4">
+        <% items.forEach(function(msg) { %>
+          <div class="stat-card <%= !msg.is_read ? 'border-l-2 border-l-primary-500' : '' %>" id="msg-<%= msg.id %>">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-start gap-4 flex-1">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-white font-bold flex-shrink-0 text-lg"><%= msg.name.charAt(0) %></div>
+                <div class="flex-1">
+                  <div class="flex items-center gap-3 mb-1">
+                    <span class="font-semibold text-white"><%= msg.name %></span>
+                    <a href="mailto:<%= msg.email %>" class="text-sm text-primary-400 hover:underline"><%= msg.email %></a>
+                    <span class="text-xs text-gray-600"><%= new Date(msg.created_at).toLocaleString() %></span>
+                  </div>
+                  <% if (msg.subject) { %><p class="font-medium text-gray-300 mb-1"><%= msg.subject %></p><% } %>
+                  <p class="text-gray-400 text-sm leading-relaxed"><%= msg.message %></p>
+                </div>
+              </div>
+              <div class="flex gap-2 flex-shrink-0">
+                <% if (!msg.is_read) { %>
+                  <button onclick="markRead(<%= msg.id %>)" class="admin-btn admin-btn-edit text-xs" title="Mark as read"><i class="fas fa-check"></i></button>
+                <% } %>
+                <button onclick="deleteMsg(<%= msg.id %>)" class="admin-btn admin-btn-danger text-xs" title="Delete"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script>
+    async function markRead(id){try{await fetch(`/api/messages/${id}/read`,{method:'PUT'});location.reload();}catch(err){showToast(err.message,'error');}}
+    async function deleteMsg(id){if(!confirm('Delete this message?'))return;try{const r=await(await fetch(`/api/messages/${id}`,{method:'DELETE'})).json();if(r.success){document.getElementById('msg-'+id).remove();showToast('Deleted!','success');}}catch(err){showToast(err.message,'error');}}
+    function showToast(msg,type){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+type;setTimeout(()=>t.className='toast',3000);}
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:{400:'#818cf8',500:'#6366f1'},accent:{500:'#8b5cf6'},dark:{950:'#020617',900:'#0f172a',800:'#1e293b'}},fontFamily:{sans:['Inter','system-ui'],display:['Outfit','system-ui']}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark-950 text-gray-100 font-sans">
+  <%- include('_sidebar', { section: 'settings' }) %>
+  <div class="admin-main">
+    <h1 class="text-2xl font-display font-bold text-white mb-8">Site Settings</h1>
+    <form id="settings-form" class="max-w-2xl stat-card">
+      <div class="form-group"><label class="form-label">Site Title</label><input type="text" id="f-site_title" class="form-input" value="<%= settings.site_title || '' %>"></div>
+      <div class="form-group"><label class="form-label">Site Description</label><input type="text" id="f-site_description" class="form-input" value="<%= settings.site_description || '' %>"></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="form-group"><label class="form-label">Primary Color</label><div class="flex gap-2"><input type="color" id="f-primary_color" value="<%= settings.primary_color || '#6366f1' %>" class="h-10 w-14 rounded cursor-pointer bg-transparent border border-white/10"><input type="text" id="f-primary_color_text" class="form-input" value="<%= settings.primary_color || '#6366f1' %>"></div></div>
+        <div class="form-group"><label class="form-label">Accent Color</label><div class="flex gap-2"><input type="color" id="f-accent_color" value="<%= settings.accent_color || '#8b5cf6' %>" class="h-10 w-14 rounded cursor-pointer bg-transparent border border-white/10"><input type="text" id="f-accent_color_text" class="form-input" value="<%= settings.accent_color || '#8b5cf6' %>"></div></div>
+      </div>
+      <div class="form-group"><label class="form-label">Footer Text</label><input type="text" id="f-footer_text" class="form-input" value="<%= settings.footer_text || '' %>"></div>
+      <button type="submit" class="btn-primary mt-4"><i class="fas fa-save mr-2"></i>Save Settings</button>
+    </form>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script>
+    // Sync color pickers
+    document.getElementById('f-primary_color').addEventListener('input',e=>{document.getElementById('f-primary_color_text').value=e.target.value;});
+    document.getElementById('f-accent_color').addEventListener('input',e=>{document.getElementById('f-accent_color_text').value=e.target.value;});
+    document.getElementById('f-primary_color_text').addEventListener('input',e=>{document.getElementById('f-primary_color').value=e.target.value;});
+    document.getElementById('f-accent_color_text').addEventListener('input',e=>{document.getElementById('f-accent_color').value=e.target.value;});
+
+    document.getElementById('settings-form').addEventListener('submit', async(e)=>{
+      e.preventDefault();
+      const data = {
+        site_title: document.getElementById('f-site_title').value,
+        site_description: document.getElementById('f-site_description').value,
+        primary_color: document.getElementById('f-primary_color').value,
+        accent_color: document.getElementById('f-accent_color').value,
+        footer_text: document.getElementById('f-footer_text').value,
+      };
+      try {
+        const res = await fetch('/api/settings', { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) });
+        const r = await res.json();
+        if(r.success) showToast('Settings saved!','success'); else showToast(r.error,'error');
+      } catch(err) { showToast(err.message,'error'); }
+    });
+    function showToast(msg,type){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+type;setTimeout(()=>t.className='toast',3000);}
+  </script>
+</body>
+</html>

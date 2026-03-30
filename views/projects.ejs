@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | <%= settings.site_title || 'Portfolio' %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: {
+        primary: { 400:'#818cf8',500:'#6366f1' }, accent: { 500:'#8b5cf6' },
+        dark: { 950:'#020617',900:'#0f172a',800:'#1e293b' }
+      }, fontFamily: { sans:['Inter','system-ui','sans-serif'], display:['Outfit','system-ui','sans-serif'] } } }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark-950 text-gray-100 font-sans antialiased">
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-950/90 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-2"><div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center font-display font-bold text-white"><%= profile.name ? profile.name.charAt(0) : 'P' %></div><span class="font-display font-bold text-xl text-white hidden sm:block"><%= profile.name || 'Portfolio' %></span></a>
+      <div class="flex items-center gap-4"><a href="/" class="nav-link">Home</a><a href="/projects" class="nav-link active">Projects</a><a href="/blog" class="nav-link">Blog</a></div>
+    </div>
+  </nav>
+
+  <main class="pt-24 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="section-tag">Portfolio</span>
+        <h1 class="section-title">All Projects</h1>
+        <div class="section-line"></div>
+      </div>
+      <!-- Filters -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12">
+        <button class="skill-filter active" onclick="filterProjects('All')">All</button>
+        <% const cats = [...new Set(projects.map(p => p.category))]; cats.forEach(function(cat) { %>
+          <button class="skill-filter" onclick="filterProjects('<%= cat %>')"><%= cat %></button>
+        <% }); %>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+        <% projects.forEach(function(project) { %>
+          <div class="project-card" data-category="<%= project.category %>">
+            <div class="project-image">
+              <div class="w-full h-48 bg-gradient-to-br from-primary-500/20 to-accent-500/20 flex items-center justify-center">
+                <i class="fas fa-folder-open text-4xl text-primary-400/50"></i>
+              </div>
+              <div class="project-overlay">
+                <% if (project.live_url) { %><a href="<%= project.live_url %>" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i></a><% } %>
+                <% if (project.github_url) { %><a href="<%= project.github_url %>" target="_blank" class="project-link"><i class="fab fa-github"></i></a><% } %>
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center gap-2 mb-3"><span class="project-category"><%= project.category %></span></div>
+              <h2 class="text-xl font-display font-semibold text-white mb-2"><%= project.title %></h2>
+              <p class="text-gray-400 text-sm leading-relaxed mb-4"><%= project.description %></p>
+              <div class="flex flex-wrap gap-2">
+                <% if (project.tech_stack) { project.tech_stack.split(',').forEach(function(tech) { %>
+                  <span class="tech-tag"><%= tech.trim() %></span>
+                <% }); } %>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-8 border-t border-white/5 text-center text-gray-500 text-sm">
+    <p><%= settings.footer_text || '© 2026 All rights reserved.' %></p>
+  </footer>
+
+  <script>
+    function filterProjects(category) {
+      document.querySelectorAll('.skill-filter').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (category === 'All' || card.dataset.category === category) {
+          card.style.display = '';
+          card.style.opacity = '0';
+          card.style.transform = 'translateY(20px)';
+          setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; card.style.transition = 'all 0.4s ease'; }, 50);
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

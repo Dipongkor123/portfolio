@@ -1,0 +1,48 @@
+<aside class="admin-sidebar">
+  <div class="flex items-center gap-3 mb-8 px-2">
+    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center font-display font-bold text-white">P</div>
+    <div>
+      <p class="font-display font-semibold text-white text-sm">Portfolio Admin</p>
+      <p class="text-xs text-gray-500">Content Manager</p>
+    </div>
+  </div>
+  <nav>
+    <p class="text-xs text-gray-600 uppercase tracking-wider font-semibold px-4 mb-2">Main</p>
+    <a href="/admin" class="admin-nav-link <%= section === 'dashboard' ? 'active' : '' %>">
+      <i class="fas fa-th-large w-5 text-center"></i> Dashboard
+    </a>
+    <p class="text-xs text-gray-600 uppercase tracking-wider font-semibold px-4 mb-2 mt-6">Content</p>
+    <a href="/admin/profile" class="admin-nav-link <%= section === 'profile' ? 'active' : '' %>">
+      <i class="fas fa-user w-5 text-center"></i> Profile
+    </a>
+    <a href="/admin/projects" class="admin-nav-link <%= section === 'projects' ? 'active' : '' %>">
+      <i class="fas fa-project-diagram w-5 text-center"></i> Projects
+    </a>
+    <a href="/admin/skills" class="admin-nav-link <%= section === 'skills' ? 'active' : '' %>">
+      <i class="fas fa-code w-5 text-center"></i> Skills
+    </a>
+    <a href="/admin/experience" class="admin-nav-link <%= section === 'experience' ? 'active' : '' %>">
+      <i class="fas fa-briefcase w-5 text-center"></i> Experience
+    </a>
+    <a href="/admin/blog" class="admin-nav-link <%= section === 'blog' ? 'active' : '' %>">
+      <i class="fas fa-newspaper w-5 text-center"></i> Blog Posts
+    </a>
+    <a href="/admin/services" class="admin-nav-link <%= section === 'services' ? 'active' : '' %>">
+      <i class="fas fa-concierge-bell w-5 text-center"></i> Services
+    </a>
+    <a href="/admin/testimonials" class="admin-nav-link <%= section === 'testimonials' ? 'active' : '' %>">
+      <i class="fas fa-quote-right w-5 text-center"></i> Testimonials
+    </a>
+    <p class="text-xs text-gray-600 uppercase tracking-wider font-semibold px-4 mb-2 mt-6">Communication</p>
+    <a href="/admin/messages" class="admin-nav-link <%= section === 'messages' ? 'active' : '' %>">
+      <i class="fas fa-envelope w-5 text-center"></i> Messages
+    </a>
+    <p class="text-xs text-gray-600 uppercase tracking-wider font-semibold px-4 mb-2 mt-6">System</p>
+    <a href="/admin/settings" class="admin-nav-link <%= section === 'settings' ? 'active' : '' %>">
+      <i class="fas fa-cog w-5 text-center"></i> Settings
+    </a>
+    <a href="/admin/logout" class="admin-nav-link text-red-400 hover:text-red-300 mt-4">
+      <i class="fas fa-sign-out-alt w-5 text-center"></i> Logout
+    </a>
+  </nav>
+</aside>

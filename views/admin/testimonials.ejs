@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Testimonials | Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{primary:{400:'#818cf8',500:'#6366f1'},accent:{500:'#8b5cf6'},dark:{950:'#020617',900:'#0f172a',800:'#1e293b'}},fontFamily:{sans:['Inter','system-ui'],display:['Outfit','system-ui']}}}}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark-950 text-gray-100 font-sans">
+  <%- include('_sidebar', { section: 'testimonials' }) %>
+  <div class="admin-main">
+    <div class="flex items-center justify-between mb-8">
+      <h1 class="text-2xl font-display font-bold text-white">Manage Testimonials</h1>
+      <button onclick="openModal()" class="admin-btn admin-btn-primary"><i class="fas fa-plus mr-2"></i>Add Testimonial</button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="admin-table">
+        <thead><tr><th>Name</th><th>Company</th><th>Rating</th><th>Featured</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% items.forEach(function(item) { %>
+          <tr>
+            <td class="font-medium text-white"><%= item.name %></td>
+            <td><%= item.position %>, <%= item.company %></td>
+            <td><% for(let i=0;i<item.rating;i++){%><i class="fas fa-star text-yellow-400 text-xs"></i><%}%></td>
+            <td><%= item.featured ? '⭐' : '—' %></td>
+            <td class="space-x-2">
+              <button onclick='editItem(<%= JSON.stringify(item) %>)' class="admin-btn admin-btn-edit text-xs"><i class="fas fa-edit"></i></button>
+              <button onclick="deleteItem(<%= item.id %>)" class="admin-btn admin-btn-danger text-xs"><i class="fas fa-trash"></i></button>
+            </td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div id="modal" class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal-content">
+      <h2 id="modal-title" class="text-xl font-display font-bold text-white mb-6">Add Testimonial</h2>
+      <form id="item-form" onsubmit="saveItem(event)">
+        <input type="hidden" id="item-id">
+        <div class="form-group"><label class="form-label">Name</label><input type="text" id="f-name" required class="form-input"></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="form-group"><label class="form-label">Position</label><input type="text" id="f-position" class="form-input"></div>
+          <div class="form-group"><label class="form-label">Company</label><input type="text" id="f-company" class="form-input"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Testimonial</label><textarea id="f-content" rows="4" required class="form-input"></textarea></div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="form-group"><label class="form-label">Rating (1-5)</label><input type="number" id="f-rating" class="form-input" value="5" min="1" max="5"></div>
+          <div class="form-group"><label class="form-label">Sort Order</label><input type="number" id="f-sort_order" class="form-input" value="0"></div>
+        </div>
+        <div class="form-group"><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" id="f-featured" class="rounded"><span class="form-label mb-0">Featured</span></label></div>
+        <div class="flex gap-3 mt-6"><button type="submit" class="btn-primary flex-1 justify-center">Save</button><button type="button" onclick="closeModal()" class="btn-secondary flex-1 justify-center">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script>
+    const API='/api/testimonials';
+    function openModal(){document.getElementById('item-form').reset();document.getElementById('item-id').value='';document.getElementById('modal-title').textContent='Add Testimonial';document.getElementById('modal').classList.add('active');}
+    function closeModal(){document.getElementById('modal').classList.remove('active');}
+    function editItem(item){document.getElementById('item-id').value=item.id;document.getElementById('modal-title').textContent='Edit Testimonial';['name','position','company','content','rating','sort_order'].forEach(f=>{const el=document.getElementById('f-'+f);if(el)el.value=item[f]||'';});document.getElementById('f-featured').checked=!!item.featured;document.getElementById('modal').classList.add('active');}
+    async function saveItem(e){e.preventDefault();const id=document.getElementById('item-id').value;const data={name:document.getElementById('f-name').value,position:document.getElementById('f-position').value,company:document.getElementById('f-company').value,content:document.getElementById('f-content').value,rating:parseInt(document.getElementById('f-rating').value),featured:document.getElementById('f-featured').checked?1:0,sort_order:parseInt(document.getElementById('f-sort_order').value)||0};try{const res=await fetch(id?`${API}/${id}`:API,{method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const r=await res.json();if(r.success){showToast('Saved!','success');setTimeout(()=>location.reload(),800);}else showToast(r.error,'error');}catch(err){showToast(err.message,'error');}}
+    async function deleteItem(id){if(!confirm('Delete?'))return;try{const r=await(await fetch(`${API}/${id}`,{method:'DELETE'})).json();if(r.success){showToast('Deleted!','success');setTimeout(()=>location.reload(),800);}}catch(err){showToast(err.message,'error');}}
+    function showToast(msg,type){const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+type;setTimeout(()=>t.className='toast',3000);}
+  </script>
+</body>
+</html>
